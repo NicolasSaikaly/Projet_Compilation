@@ -17,3 +17,5 @@ class Lexer {
         size_t pos = 0;
         int ligne = 1;
 };
+
+std::string tokenToString(const Token& t);

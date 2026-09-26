@@ -154,3 +154,51 @@ void Lexer::accept(TokenType type) {
         throw std::runtime_error("Token inattendu a la ligne " + std::to_string(ligne));
     }
 }
+
+std::string tokenToString(const Token& t) {
+    switch (t.type) {
+        case TOK_EOS: return "EOS";
+        case TOK_CONST: return "CONST(" + std::to_string(t.valeur) + ")";
+        case TOK_IDENT: return "IDENT(" + t.ident + ")";
+
+        case TOK_IF: return "IF";
+        case TOK_ELSE: return "ELSE";
+        case TOK_FOR: return "FOR";
+        case TOK_WHILE: return "WHILE";
+        case TOK_DO: return "DO";
+        case TOK_INT: return "INT";
+        case TOK_VOID: return "VOID";
+        case TOK_CONTINUE: return "CONTINUE";
+        case TOK_BREAK: return "BREAK";
+        case TOK_RETURN: return "RETURN";
+
+        case TOK_PLUS: return "PLUS";
+        case TOK_MINUS: return "MINUS";
+        case TOK_STAR: return "STAR";
+        case TOK_PERCENT: return "PERCENT";
+        case TOK_SLASH: return "SLASH";
+
+        case TOK_ASSIGN: return "ASSIGN";
+        case TOK_LOWER: return "LOWER";
+        case TOK_GREATER: return "GREATER";
+        case TOK_LOWEREQ: return "LOWEREQ";
+        case TOK_GREATEREQ: return "GREATEREQ";
+        case TOK_NOTEQ: return "NOTEQ";
+        case TOK_EQ: return "EQ";
+
+        case TOK_AND: return "AND";
+        case TOK_OR: return "OR";
+        case TOK_NOT: return "NOT";
+
+        case TOK_LEFTPAREN: return "LPAREN";
+        case TOK_RIGHTPAREN: return "RPAREN";
+        case TOK_LBRACKET: return "LBRACKET";
+        case TOK_RBRACKET: return "RBRACKET";
+        case TOK_LBRACE: return "LBRACE";
+        case TOK_RBRACE: return "RBRACE";
+        case TOK_COMMA: return "COMMA";
+        case TOK_SEMICOLON: return "SEMICOLON";
+
+        default: return "UNKNOWN";
+    }
+}
