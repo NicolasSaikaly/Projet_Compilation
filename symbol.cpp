@@ -1,0 +1,41 @@
+#include "symbol.hpp"
+
+void SymbolTable::begin()
+{
+    profondeur++;
+}
+
+void SymbolTable::end()
+{
+    for (int i = symboles.size() - 1; i >= 0; i--) {
+        if (symboles[i].profondeur == profondeur) {
+            symboles.pop_back();
+        } else {
+            break;
+        }
+    }
+
+    profondeur--;
+}
+
+void SymbolTable::declare(const std::string& nom)
+{
+    Symbol s;
+
+    s.nom = nom;
+    s.adresse = symboles.size();
+    s.profondeur = profondeur;
+
+    symboles.push_back(s);
+}
+
+Symbol* SymbolTable::find(const std::string& nom)
+{
+    for (int i = symboles.size() - 1; i >= 0; i--) {
+        if (symboles[i].nom == nom) {
+            return &symboles[i];
+        }
+    }
+
+    return nullptr;
+}
