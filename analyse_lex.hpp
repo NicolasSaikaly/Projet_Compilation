@@ -1,7 +1,12 @@
 #ifndef ANALYSE_EX_HPP
 #define ANALYSE_EX_HPP
 
-void init();
+#include <string>
+#include "token.hpp"
+
+extern Token tokenCourant;
+
+void init(const std::string& code);
 void next();
 int check(int type);
 void accept(int type);
