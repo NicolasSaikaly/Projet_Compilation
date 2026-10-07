@@ -64,9 +64,10 @@ void next()
             id += source[pos];
             pos++;
         }
-
         if (id == "debug")
             tokenCourant = {TOK_DEBUG, "", 0, ligne};
+        else if (id == "int")
+            tokenCourant = {TOK_INT, "", 0, ligne};
         else
             tokenCourant = {TOK_IDENT, id, 0, ligne};
 

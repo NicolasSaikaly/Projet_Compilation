@@ -13,6 +13,7 @@ class SymbolTable {
 private:
     std::vector<Symbol> symboles;
     int profondeur = 0;
+    int prochaineAdresse = 0;
 
 public:
     void begin();

@@ -1,14 +1,19 @@
 #include <iostream>
 #include "analyse_lex.hpp"
 #include "syntax.hpp"
+#include "semantic.hpp"
 
 int main()
 {
-    init("x = 3;");
+    init("int x; { int x; x = 3; } x = 4;");
 
-    Node arbre = anasynt();
+    while (!check(TOK_EOS)) {
+        Node arbre = anasynt();
 
-    afficher_node(arbre);
+        arbre = anasem(arbre);
+
+        afficher_node(arbre);
+    }
 
     return 0;
 }

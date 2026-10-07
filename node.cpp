@@ -8,6 +8,7 @@ Node node(NodeType type)
     n.valeur = 0;
     n.ident = "";
     n.ligne = 0;
+    n.adresse = -1;
 
     return n;
 }
@@ -19,6 +20,7 @@ Node node_v(NodeType type, int valeur)
     n.valeur = valeur;
     n.ident = "";
     n.ligne = 0;
+    n.adresse = -1;
 
     return n;
 }
@@ -30,6 +32,7 @@ Node node_i(NodeType type, const std::string& ident)
     n.valeur = 0;
     n.ident = ident;
     n.ligne = 0;
+    n.adresse = -1;
 
     return n;
 }
@@ -41,6 +44,7 @@ Node node_1(NodeType type, const Node& e1)
     n.valeur = 0;
     n.ident = "";
     n.ligne = 0;
+    n.adresse = -1;
 
     n.enfants.push_back(e1);
 
@@ -54,6 +58,7 @@ Node node_2(NodeType type, const Node& e1, const Node& e2)
     n.valeur = 0;
     n.ident = "";
     n.ligne = 0;
+    n.adresse = -1;
 
     n.enfants.push_back(e1);
     n.enfants.push_back(e2);
@@ -74,7 +79,10 @@ void afficher_node(const Node& n, int profondeur)
     std::cout << n.type;
 
     if (n.type == ND_CONST)
-        std::cout << " (" << n.valeur << ")";
+    std::cout << " (" << n.valeur << ")";
+
+    if (n.type == ND_IDENT || n.type == ND_DECL)
+        std::cout << " (" << n.ident << ", adresse=" << n.adresse << ")";
 
     std::cout << std::endl;
 

@@ -23,7 +23,8 @@ void SymbolTable::declare(const std::string& nom)
     Symbol s;
 
     s.nom = nom;
-    s.adresse = symboles.size();
+    s.adresse = prochaineAdresse;
+    prochaineAdresse++;
     s.profondeur = profondeur;
 
     symboles.push_back(s);

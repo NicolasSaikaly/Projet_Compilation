@@ -32,6 +32,7 @@ struct Node {
     int valeur;
     std::string ident;
     int ligne;
+    int adresse;
 
     std::vector<Node> enfants;
 };
