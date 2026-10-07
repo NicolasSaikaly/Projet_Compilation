@@ -4,7 +4,9 @@
 
 enum NodeType {
     ND_CONST,  // (pas d'enfant)
-    ND_IDENT,  // le nom dans .ident
+    ND_IDENT, // le nom dans .ident
+    ND_NEG,   // -P (1 enfant)
+    ND_NOT,   // !P (1 enfant)
     ND_DEBUG    // debug E; (1 enfant : l'expression à afficher)
 };
 

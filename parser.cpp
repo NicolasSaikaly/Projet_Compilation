@@ -22,11 +22,6 @@ static Node A(Lexer& lex) {
     throw std::runtime_error("Expression invalide ligne " + std::to_string(lex.courant.ligne));
 }
 
-// E → A
-static Node E(Lexer& lex) {
-    return A(lex);
-}
-
 // I → debug E ;
 static Node I(Lexer& lex) {
     lex.accept(TOK_DEBUG);
@@ -37,4 +32,21 @@ static Node I(Lexer& lex) {
 
 Node anasynt(Lexer& lex) {
     return I(lex);
+}
+
+static Node P(Lexer& lex) {
+    if (lex.check(TOK_MINUS)) {
+        Node p = P(lex);
+        return node_1(ND_NEG, p);
+    }
+    if (lex.check(TOK_NOT)) {
+        Node p = P(lex);
+        return node_1(ND_NOT, p);
+    }
+    return A(lex);
+}
+
+// E → P
+static Node E(Lexer& lex) {
+    return P(lex);
 }

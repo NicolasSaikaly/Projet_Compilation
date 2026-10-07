@@ -26,6 +26,8 @@ std::string nodeTypeToString(NodeType type) {
     switch (type) {
         case ND_CONST: return "CONST";
         case ND_DEBUG: return "DEBUG";
+        case ND_NEG: return "NEG";
+        case ND_NOT: return "NOT";
         case ND_IDENT: return "IDENT";
     }
     return "?";
