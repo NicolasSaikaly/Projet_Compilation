@@ -5,6 +5,7 @@
 enum NodeType {
     ND_CONST,  // (pas d'enfant)
     ND_IDENT, // le nom dans .ident
+    ND_REF,  // resolue par la semantique
     ND_NEG,   // -P (1 enfant)
     ND_NOT,   // !P (1 enfant)
     ND_ADD,
@@ -24,6 +25,7 @@ struct Node {
     int valeur = 0;
     std::string ident;
     int ligne = 0;
+    int index = 0;
     std::vector<Node> enfants;
 };
 

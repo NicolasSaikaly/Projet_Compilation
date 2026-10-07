@@ -45,6 +45,7 @@ std::string nodeTypeToString(NodeType type) {
         case ND_CONST: return "CONST";
         case ND_DEBUG: return "DEBUG";
         case ND_NEG: return "NEG";
+        case ND_REF: return "REF";
         case ND_NOT: return "NOT";
         case ND_IDENT: return "IDENT";
         case ND_ADD: return "ADD";
@@ -65,6 +66,7 @@ void afficher_node(const Node& n, int profondeur) {
     std::cout << nodeTypeToString(n.type);
     if (n.type == ND_CONST) std::cout << " (" << n.valeur << ")";
     if (n.type == ND_IDENT) std::cout << " (" << n.ident << ")";
+    if (n.type == ND_REF) std::cout << " (" << n.ident << ", index " << n.index << ")";
     if (n.type == ND_DECL) std::cout << " (" << n.ident << ")";
     std::cout << std::endl;
     for (const Node& e : n.enfants) afficher_node(e, profondeur + 1);
