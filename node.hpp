@@ -3,7 +3,8 @@
 #include <vector>
 
 enum NodeType {
-    ND_CONST,   // une constante (pas d'enfant la valeur est dans .valeur)
+    ND_CONST,  // (pas d'enfant)
+    ND_IDENT,  // le nom dans .ident
     ND_DEBUG    // debug E; (1 enfant : l'expression à afficher)
 };
 
@@ -17,6 +18,7 @@ struct Node {
 
 Node node_v(NodeType type, int valeur);       // sans enfant avec une valeur
 Node node_1(NodeType type, const Node& e1);   // avec 1 enfant
+Node node_i(NodeType type, const std::string& ident);
 
 std::string nodeTypeToString(NodeType type);
 void afficher_node(const Node& n, int profondeur = 0);

@@ -1,7 +1,12 @@
-#include "node.hpp"
+#include "lexer.hpp"
+#include "parser.hpp"
+#include <iostream>
 
 int main() {
-    Node arbre = node_1(ND_DEBUG, node_v(ND_CONST, 3));
+    Lexer lex;
+    lex.init("debug ((x));");
+
+    Node arbre = anasynt(lex);
     afficher_node(arbre);
     return 0;
 }
