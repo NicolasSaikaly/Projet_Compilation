@@ -2,16 +2,12 @@
 #include <iostream>
 
 int main() {
-    std::string code = "if (a + 12) { return a; }";
-
     Lexer lex;
-    lex.init(code);
+    lex.init("debug 3;");
 
     while (lex.courant.type != TOK_EOS) {
-        std::cout << tokenToString(lex.courant) << " (ligne " << lex.courant.ligne << ")" << std::endl;
+        std::cout << tokenToString(lex.courant) << std::endl;
         lex.next();
     }
-    std::cout << "EOS" << std::endl;
-
     return 0;
 }

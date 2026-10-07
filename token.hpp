@@ -44,7 +44,8 @@ enum TokenType {
     TOK_LBRACE, 
     TOK_RBRACE,
     TOK_COMMA, 
-    TOK_SEMICOLON
+    TOK_SEMICOLON,
+    TOK_DEBUG
 };
 
 struct Token {

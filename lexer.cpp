@@ -133,6 +133,7 @@ void Lexer::next()
         if (id == "continue") { courant = Token{TOK_CONTINUE, "", 0, ligne}; return; }
         if (id == "break") { courant = Token{TOK_BREAK, "", 0, ligne}; return; }
         if (id == "return") { courant = Token{TOK_RETURN, "", 0, ligne}; return; }
+        if (id == "debug") { courant = Token{TOK_DEBUG, "", 0, ligne}; return ; }
 
         courant = Token{TOK_IDENT, id, 0, ligne};
         return;
@@ -198,6 +199,7 @@ std::string tokenToString(const Token& t) {
         case TOK_RBRACE: return "RBRACE";
         case TOK_COMMA: return "COMMA";
         case TOK_SEMICOLON: return "SEMICOLON";
+        case TOK_DEBUG: return "DEBUG";
 
         default: return "UNKNOWN";
     }
