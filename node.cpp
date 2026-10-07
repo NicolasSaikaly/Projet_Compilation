@@ -30,6 +30,16 @@ Node node_2(NodeType type, const Node& e1, const Node& e2) {
     return n;
 }
 
+Node node(NodeType type) {
+    Node n;
+    n.type = type;
+    return n;
+}
+
+void ajouter_enfant(Node& parent, const Node& enfant) {
+    parent.enfants.push_back(enfant);
+}
+
 std::string nodeTypeToString(NodeType type) {
     switch (type) {
         case ND_CONST: return "CONST";
@@ -42,6 +52,9 @@ std::string nodeTypeToString(NodeType type) {
         case ND_MUL: return "MUL";
         case ND_DIV: return "DIV";
         case ND_MOD: return "MOD";
+        case ND_DROP:  return "DROP";
+        case ND_BLOCK: return "BLOCK";
+        case ND_DECL:  return "DECL";
     }
     return "?";
 }
@@ -51,6 +64,7 @@ void afficher_node(const Node& n, int profondeur) {
     std::cout << nodeTypeToString(n.type);
     if (n.type == ND_CONST) std::cout << " (" << n.valeur << ")";
     if (n.type == ND_IDENT) std::cout << " (" << n.ident << ")";
+    if (n.type == ND_DECL) std::cout << " (" << n.ident << ")";
     std::cout << std::endl;
     for (const Node& e : n.enfants) afficher_node(e, profondeur + 1);
 }

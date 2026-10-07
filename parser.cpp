@@ -78,10 +78,31 @@ static Node E(Lexer& lex) {
 }
 
 static Node I(Lexer& lex) {
-    lex.accept(TOK_DEBUG);
+    if (lex.check(TOK_DEBUG)) {
+        Node e = E(lex);
+        lex.accept(TOK_SEMICOLON);
+        return node_1(ND_DEBUG, e);
+    }
+    if (lex.check(TOK_LBRACE)) {
+        Node bloc = node(ND_BLOCK);
+        while (lex.courant.type != TOK_RBRACE) {
+            ajouter_enfant(bloc, I(lex));
+        }
+        lex.accept(TOK_RBRACE);
+        return bloc;
+    }
+    if (lex.check(TOK_INT)) {
+        if (lex.courant.type != TOK_IDENT) {
+            throw std::runtime_error("Identifiant attendu apres int, ligne " + std::to_string(lex.courant.ligne));
+        }
+        std::string nom = lex.courant.ident;
+        lex.next();
+        lex.accept(TOK_SEMICOLON);
+        return node_i(ND_DECL, nom);
+    }
     Node e = E(lex);
     lex.accept(TOK_SEMICOLON);
-    return node_1(ND_DEBUG, e);
+    return node_1(ND_DROP, e);
 }
 
 Node anasynt(Lexer& lex) {
