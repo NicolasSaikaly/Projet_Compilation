@@ -40,3 +40,16 @@ Symbol* SymbolTable::find(const std::string& nom)
 
     return nullptr;
 }
+
+bool SymbolTable::existeDansPortee(const std::string& nom)
+{
+    for (int i = static_cast<int>(symboles.size()) - 1; i >= 0; i--) {
+        if (symboles[i].profondeur < profondeur)
+            break;
+
+        if (symboles[i].nom == nom)
+            return true;
+    }
+
+    return false;
+}

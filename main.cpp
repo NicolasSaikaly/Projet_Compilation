@@ -5,7 +5,7 @@
 
 int main()
 {
-    init("int x; { int x; x = 3; } x = 4;");
+    init("int x; int x;");
 
     while (!check(TOK_EOS)) {
         Node arbre = anasynt();

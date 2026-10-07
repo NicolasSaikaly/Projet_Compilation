@@ -21,4 +21,5 @@ public:
 
     void declare(const std::string& nom);
     Symbol* find(const std::string& nom);
+    bool existeDansPortee(const std::string& nom);
 };

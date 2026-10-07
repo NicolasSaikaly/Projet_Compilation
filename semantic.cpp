@@ -7,13 +7,20 @@ Node anasem(Node arbre)
 {
     
     if (arbre.type == ND_DECL) {
+
+    if (table.existeDansPortee(arbre.ident)) {
+        throw std::runtime_error(
+            "Variable deja declaree : " + arbre.ident
+        );
+    }
+
     table.declare(arbre.ident);
 
     Symbol* symbole = table.find(arbre.ident);
     arbre.adresse = symbole->adresse;
 
     return arbre;
-    }
+}
 
     if (arbre.type == ND_IDENT) {
     Symbol* symbole = table.find(arbre.ident);
