@@ -52,6 +52,7 @@ std::string nodeTypeToString(NodeType type) {
         case ND_MUL: return "MUL";
         case ND_DIV: return "DIV";
         case ND_MOD: return "MOD";
+        case ND_ASSIGN: return "ASSIGN";
         case ND_DROP:  return "DROP";
         case ND_BLOCK: return "BLOCK";
         case ND_DECL:  return "DECL";

@@ -47,7 +47,9 @@ static const Operator OP[] = {
     {TOK_PERCENT, 7, 1, ND_MOD},
 
     {TOK_PLUS,    6, 1, ND_ADD},
-    {TOK_MINUS,   6, 1, ND_SUB}
+    {TOK_MINUS,   6, 1, ND_SUB},
+
+    {TOK_ASSIGN,  1, 0, ND_ASSIGN}
 };
 static const int nbop = sizeof(OP) / sizeof(OP[0]);
 

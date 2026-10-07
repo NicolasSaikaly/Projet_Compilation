@@ -12,6 +12,7 @@ enum NodeType {
     ND_MUL,
     ND_DIV,
     ND_DROP,
+    ND_ASSIGN,
     ND_MOD,
     ND_DEBUG,    // debug E; (1 enfant : l'expression à afficher)
     ND_BLOCK,
