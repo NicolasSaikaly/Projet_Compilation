@@ -22,6 +22,14 @@ Node node_i(NodeType type, const std::string& ident) {
     return n;
 }
 
+Node node_2(NodeType type, const Node& e1, const Node& e2) {
+    Node n;
+    n.type = type;
+    n.enfants.push_back(e1);
+    n.enfants.push_back(e2);
+    return n;
+}
+
 std::string nodeTypeToString(NodeType type) {
     switch (type) {
         case ND_CONST: return "CONST";
@@ -29,6 +37,11 @@ std::string nodeTypeToString(NodeType type) {
         case ND_NEG: return "NEG";
         case ND_NOT: return "NOT";
         case ND_IDENT: return "IDENT";
+        case ND_ADD: return "ADD";
+        case ND_SUB: return "SUB";
+        case ND_MUL: return "MUL";
+        case ND_DIV: return "DIV";
+        case ND_MOD: return "MOD";
     }
     return "?";
 }

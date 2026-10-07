@@ -22,18 +22,6 @@ static Node A(Lexer& lex) {
     throw std::runtime_error("Expression invalide ligne " + std::to_string(lex.courant.ligne));
 }
 
-// I → debug E ;
-static Node I(Lexer& lex) {
-    lex.accept(TOK_DEBUG);
-    Node e = E(lex);
-    lex.accept(TOK_SEMICOLON);
-    return node_1(ND_DEBUG, e);
-}
-
-Node anasynt(Lexer& lex) {
-    return I(lex);
-}
-
 static Node P(Lexer& lex) {
     if (lex.check(TOK_MINUS)) {
         Node p = P(lex);
@@ -46,7 +34,56 @@ static Node P(Lexer& lex) {
     return A(lex);
 }
 
-// E → P
+struct Operator {
+    TokenType token;
+    int priorite;
+    int associativite;
+    NodeType node;
+};
+
+static const Operator OP[] = {
+    {TOK_STAR,    7, 1, ND_MUL},
+    {TOK_SLASH,   7, 1, ND_DIV},
+    {TOK_PERCENT, 7, 1, ND_MOD},
+
+    {TOK_PLUS,    6, 1, ND_ADD},
+    {TOK_MINUS,   6, 1, ND_SUB}
+};
+static const int nbop = sizeof(OP) / sizeof(OP[0]);
+
+// opérateurs ont une priorité >= pmin
+static Node EE(Lexer& lex, int pmin) {
+    Node a1 = P(lex);
+
+    while (true) {
+        const Operator* op = nullptr;
+        for (int i = 0; i < nbop; i++) {
+            if (OP[i].token == lex.courant.type) {
+                op = &OP[i];
+                break;
+            }
+        }
+        if (op == nullptr || op->priorite < pmin) break;
+
+        lex.next();
+        Node a2 = EE(lex, op->priorite + op->associativite);
+        a1 = node_2(op->node, a1, a2);
+    }
+    return a1;
+}
+
+// E → EE(0)
 static Node E(Lexer& lex) {
-    return P(lex);
+    return EE(lex, 0);
+}
+
+static Node I(Lexer& lex) {
+    lex.accept(TOK_DEBUG);
+    Node e = E(lex);
+    lex.accept(TOK_SEMICOLON);
+    return node_1(ND_DEBUG, e);
+}
+
+Node anasynt(Lexer& lex) {
+    return I(lex);
 }
