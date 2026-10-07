@@ -1,13 +1,7 @@
-#include "lexer.hpp"
-#include <iostream>
+#include "node.hpp"
 
 int main() {
-    Lexer lex;
-    lex.init("debug 3;");
-
-    while (lex.courant.type != TOK_EOS) {
-        std::cout << tokenToString(lex.courant) << std::endl;
-        lex.next();
-    }
+    Node arbre = node_1(ND_DEBUG, node_v(ND_CONST, 3));
+    afficher_node(arbre);
     return 0;
 }

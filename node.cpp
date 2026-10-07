@@ -1,0 +1,32 @@
+#include "node.hpp"
+#include <iostream>
+
+Node node_v(NodeType type, int valeur) {
+    Node n;
+    n.type = type;
+    n.valeur = valeur;
+    return n;
+}
+
+Node node_1(NodeType type, const Node& e1) {
+    Node n;
+    n.type = type;
+    n.enfants.push_back(e1);
+    return n;
+}
+
+std::string nodeTypeToString(NodeType type) {
+    switch (type) {
+        case ND_CONST: return "CONST";
+        case ND_DEBUG: return "DEBUG";
+    }
+    return "?";
+}
+
+void afficher_node(const Node& n, int profondeur) {
+    for (int i = 0; i < profondeur; i++) std::cout << "  ";
+    std::cout << nodeTypeToString(n.type);
+    if (n.type == ND_CONST) std::cout << " (" << n.valeur << ")";
+    std::cout << std::endl;
+    for (const Node& e : n.enfants) afficher_node(e, profondeur + 1);
+}
