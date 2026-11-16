@@ -20,13 +20,12 @@ void init(const std::string& code)
 
 void next()
 {
-    // Ignorer espaces / retours à la ligne
+    // Ignorer les espaces et les retours à la ligne
     while (pos < source.size() &&
            std::isspace((unsigned char)source[pos])) {
-
-        if (source[pos] == '\n')
+        if (source[pos] == '\n') {
             ligne++;
-
+        }
         pos++;
     }
 
@@ -44,7 +43,6 @@ void next()
 
         while (pos < source.size() &&
                std::isdigit((unsigned char)source[pos])) {
-
             valeur = valeur * 10 + (source[pos] - '0');
             pos++;
         }
@@ -53,28 +51,33 @@ void next()
         return;
     }
 
-    // Identifiants / mots-clés
+    // Identifiants et mots-clés
     if (std::isalpha((unsigned char)c) || c == '_') {
         std::string id;
 
         while (pos < source.size() &&
-              (std::isalnum((unsigned char)source[pos]) ||
-               source[pos] == '_')) {
-
+               (std::isalnum((unsigned char)source[pos]) ||
+                source[pos] == '_')) {
             id += source[pos];
             pos++;
         }
-        if (id == "debug")
+
+        if (id == "debug") {
             tokenCourant = {TOK_DEBUG, "", 0, ligne};
-        else if (id == "int")
+        } else if (id == "int") {
             tokenCourant = {TOK_INT, "", 0, ligne};
-        else
+        } else if (id == "if") {
+            tokenCourant = {TOK_IF, "", 0, ligne};
+        } else if (id == "else") {
+            tokenCourant = {TOK_ELSE, "", 0, ligne};
+        } else {
             tokenCourant = {TOK_IDENT, id, 0, ligne};
+        }
 
         return;
     }
 
-    // Symboles simples
+    // Symboles et opérateurs
     switch (c) {
         case '+':
             tokenCourant = {TOK_PLUS, "", 0, ligne};
@@ -132,8 +135,13 @@ void next()
             return;
 
         case '=':
-            tokenCourant = {TOK_ASSIGN, "", 0, ligne};
             pos++;
+            if (pos < source.size() && source[pos] == '=') {
+                pos++;
+                tokenCourant = {TOK_EQ, "", 0, ligne};
+            } else {
+                tokenCourant = {TOK_ASSIGN, "", 0, ligne};
+            }
             return;
     }
 
@@ -151,8 +159,7 @@ void accept(int type)
 {
     if (check(type)) {
         next();
-    }
-    else {
+    } else {
         throw std::runtime_error(
             "Token inattendu ligne " +
             std::to_string(tokenCourant.ligne)

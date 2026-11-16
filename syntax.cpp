@@ -17,7 +17,9 @@ Operator OP[] = {
     {TOK_PLUS,    6, 1, ND_ADD},
     {TOK_MINUS,   6, 1, ND_SUB},
 
-    {TOK_ASSIGN, 1, 0, ND_ASSIGN}
+    {TOK_ASSIGN, 1, 0, ND_ASSIGN},
+
+    {TOK_EQ,     4, 1, ND_EQ}
 };
 
 const int nbop = sizeof(OP) / sizeof(OP[0]);
@@ -150,6 +152,25 @@ Node I()
         accept(TOK_SEMICOLON);
 
         return node_i(ND_DECL, nom);
+    }
+
+        // I → if '(' E ')' I (else I)?
+    if (check(TOK_IF)) {
+        accept(TOK_IF);
+        accept(TOK_LEFTPAREN);
+
+        Node condition = E();
+        accept(TOK_RIGHTPAREN);
+
+        Node brancheVraie = I();
+        Node conditionnelle = node_2(ND_COND, condition, brancheVraie);
+
+        if (check(TOK_ELSE)) {
+            accept(TOK_ELSE);
+            ajouter_enfant(conditionnelle, I());
+        }
+
+        return conditionnelle;
     }
 
     // I → E ;

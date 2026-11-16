@@ -12,7 +12,6 @@ enum NodeType {
     ND_MUL,
     ND_DIV,
     ND_MOD,
-    ND_EQ,
     ND_NOTEQ,
     ND_LOWER,
     ND_GREATER,
@@ -24,7 +23,9 @@ enum NodeType {
     ND_DROP,
     ND_DEBUG,
     ND_BLOCK,
-    ND_DECL
+    ND_DECL,
+    ND_EQ,
+    ND_COND
 };
 
 struct Node {
