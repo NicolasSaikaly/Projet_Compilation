@@ -7,13 +7,11 @@ void gennode(const Node& n);
 
 int main()
 {
-        init(R"(
-        if (1 == 1)
-            if (1 == 2)
-                debug 3;
-            else
-                debug 5;
-    )");
+        const std::string source(
+        (std::istreambuf_iterator<char>(std::cin)),
+        std::istreambuf_iterator<char>()
+    );
+    init(source);
 
     std::cout << ".start\n";
 

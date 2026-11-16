@@ -1,0 +1,15 @@
+{
+    "configurations": [
+        {
+            "name": "Projet compilation",
+            "includePath": [
+                "${workspaceFolder}/include",
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/legacy"
+            ],
+            "cStandard": "c17",
+            "cppStandard": "c++11"
+        }
+    ],
+    "version": 4
+}

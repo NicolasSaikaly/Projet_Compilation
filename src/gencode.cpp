@@ -45,6 +45,12 @@ void gennode(const Node& n)
             return;
         }
 
+        case ND_BLOCK:
+            for (const Node& instruction : n.enfants) {
+                gennode(instruction);
+            }
+            return;
+
         default:
             throw std::runtime_error("Type de noeud non gere par gennode");
     }
