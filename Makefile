@@ -1,0 +1,16 @@
+CXX = g++
+CXXFLAGS = -Wall -Wextra -Iinclude -MMD -MP
+SRC = $(wildcard src/*.cpp)
+OBJ = $(SRC:src/%.cpp=build/%.o)
+
+compilateur: $(OBJ)
+	$(CXX) $(CXXFLAGS) -o $@ $(OBJ)
+
+build/%.o: src/%.cpp
+	@mkdir -p build
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+clean:
+	rm -rf build compilateur out.txt
+
+-include $(OBJ:.o=.d)
