@@ -1,5 +1,6 @@
 #include "lexer.hpp"
 #include "parser.hpp"
+#include "gen.hpp"
 #include <fstream>
 #include <sstream>
 #include <iostream>
@@ -13,6 +14,6 @@ int main(int argc, char* argv[]) {
     lex.init(ss.str());
 
     Node arbre = anasynt(lex);
-    afficher_node(arbre);
+    gencode(arbre);
     return 0;
 }
