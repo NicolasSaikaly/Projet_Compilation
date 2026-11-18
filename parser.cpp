@@ -106,13 +106,21 @@ static Node I(Lexer& lex) {
         return bloc;
     }
     if (lex.check(TOK_INT)) {
-        if (lex.courant.type != TOK_IDENT) {
-            throw std::runtime_error("Identifiant attendu apres int, ligne " + std::to_string(lex.courant.ligne));
-        }
-        std::string nom = lex.courant.ident;
-        lex.next();
+        // int a;  ou  int a, b, c;  : une declaration par variable
+        Node seq = node(ND_SEQ);
+        do {
+            if (lex.courant.type != TOK_IDENT) {
+                throw std::runtime_error("Identifiant attendu apres int, ligne " + std::to_string(lex.courant.ligne));
+            }
+            ajouter_enfant(seq, node_i(ND_DECL, lex.courant.ident));
+            lex.next();
+        } while (lex.check(TOK_COMMA));
         lex.accept(TOK_SEMICOLON);
-        return node_i(ND_DECL, nom);
+
+        // une seule variable : pas besoin de seq, on renvoie la declaration
+        if (seq.enfants.size() == 1)
+            return seq.enfants[0];
+        return seq;
     }
     Node e = E(lex);
     lex.accept(TOK_SEMICOLON);

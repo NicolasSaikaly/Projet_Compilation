@@ -17,6 +17,8 @@ static void gennode(const Node& n)
             gennode(n.enfants[0]);
             std::cout << "dbg\n";
             break;
+        
+        case ND_SEQ:
 
         case ND_BLOCK:
             // un bloc : on genere chaque instruction dans l'ordre

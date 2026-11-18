@@ -25,7 +25,8 @@ enum NodeType {
     ND_GREATER,   // E > E
     ND_GREATEREQ, // E >= E
     ND_AND,       // E && E
-    ND_OR         // E || E
+    ND_OR,         // E || E
+    ND_SEQ  // suite d'instructions sans portee (int a, b;)
 };
 
 struct Node {
