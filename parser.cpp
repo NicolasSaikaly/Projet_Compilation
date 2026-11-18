@@ -148,11 +148,60 @@ static Node I(Lexer& lex) {
         ajouter_enfant(cond, node(ND_BREAK));
         return node_1(ND_LOOP, cond);
     }
+
+    if (lex.check(TOK_DO)) {
+        // do I while ( E ) ;   se reecrit :   loop { I ; if (!E) break ; }
+        Node corps = I(lex);
+        lex.accept(TOK_WHILE);
+        lex.accept(TOK_LEFTPAREN);
+        Node condition = E(lex);
+        lex.accept(TOK_RIGHTPAREN);
+        lex.accept(TOK_SEMICOLON);
+
+        // if (!condition) break;
+        Node test = node_2(ND_COND, node_1(ND_NOT, condition), node(ND_BREAK));
+
+        // le corps puis le test, l'un apres l'autre (ND_SEQ : pas de nouvelle portee)
+        Node suite = node(ND_SEQ);
+        ajouter_enfant(suite, corps);
+        ajouter_enfant(suite, test);
+
+        return node_1(ND_LOOP, suite);
+    }
+
+    if (lex.check(TOK_FOR)) {
+        // for ( init ; cond ; incr ) I
+        // se reecrit :  init ; loop { if (cond) { I ; incr } else break ; }
+        lex.accept(TOK_LEFTPAREN);
+        Node init = E(lex);
+        lex.accept(TOK_SEMICOLON);
+        Node condition = E(lex);
+        lex.accept(TOK_SEMICOLON);
+        Node incr = E(lex);
+        lex.accept(TOK_RIGHTPAREN);
+        Node corps = I(lex);
+
+        // le corps puis l'incrementation
+        Node suite = node(ND_SEQ);
+        ajouter_enfant(suite, corps);
+        ajouter_enfant(suite, incr);
+
+        // if (cond) { corps ; incr } else break
+        Node cond = node_2(ND_COND, condition, suite);
+        ajouter_enfant(cond, node(ND_BREAK));
+
+        // l'init, puis la boucle
+        Node tout = node(ND_SEQ);
+        ajouter_enfant(tout, init);
+        ajouter_enfant(tout, node_1(ND_LOOP, cond));
+        return tout;
+    }
     if (lex.check(TOK_BREAK)) {
         // break ;
         lex.accept(TOK_SEMICOLON);
         return node(ND_BREAK);
     }
+
     Node e = E(lex);
     lex.accept(TOK_SEMICOLON);
     return node_1(ND_DROP, e);
