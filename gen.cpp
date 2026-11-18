@@ -47,6 +47,13 @@ static void gennode(const Node& n)
             gennode(n.enfants[0]);
             std::cout << "drop 1\n";
             break;
+        
+        case ND_NEG:
+            // pas d'instruction "neg" dans msm : -x s'ecrit 0 - x
+            std::cout << "push 0\n";
+            gennode(n.enfants[0]);
+            std::cout << "sub\n";
+            break;
 
         default:
             throw std::runtime_error("gennode : noeud pas encore gere");
