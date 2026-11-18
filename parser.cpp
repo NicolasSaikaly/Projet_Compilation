@@ -122,6 +122,14 @@ static Node I(Lexer& lex) {
             return seq.enfants[0];
         return seq;
     }
+    if (lex.check(TOK_IF)) {
+        // if ( E ) I
+        lex.accept(TOK_LEFTPAREN);
+        Node condition = E(lex);
+        lex.accept(TOK_RIGHTPAREN);
+        Node corps = I(lex);
+        return node_2(ND_COND, condition, corps);
+    }
     Node e = E(lex);
     lex.accept(TOK_SEMICOLON);
     return node_1(ND_DROP, e);

@@ -66,6 +66,7 @@ std::string nodeTypeToString(NodeType type) {
         case ND_AND: return "AND";
         case ND_OR: return "OR";
         case ND_SEQ: return "SEQ";
+        case ND_COND: return "COND";
     }
     return "?";
 }

@@ -2,6 +2,9 @@
 #include <stdexcept>
 #include "gen.hpp"
 
+// numero du prochain label de condition (ifend0, ifend1, ...)
+static int labelCond = 0;
+
 //genere le code d'un noeud et ses enfants
 static void gennode(const Node& n)
 {
@@ -100,6 +103,20 @@ static void gennode(const Node& n)
             std::cout << "dup\n";
             std::cout << "set " << n.enfants[0].index << "\n";
             break;
+
+        case ND_COND:
+        {
+            // on prend notre numero avant de generer le corps,
+            // pour que les if imbriques aient des numeros plus grands
+            int num = labelCond;
+            labelCond++;
+
+            gennode(n.enfants[0]);                      // la condition
+            std::cout << "jumpf ifend" << num << "\n";  // faux : on saute le corps
+            gennode(n.enfants[1]);                      // le corps
+            std::cout << ".ifend" << num << "\n";       // la fin du if
+            break;
+        }
 
         default:
             throw std::runtime_error("gennode : noeud pas encore gere");
