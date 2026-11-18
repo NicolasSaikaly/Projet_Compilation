@@ -1,0 +1,11 @@
+{
+    int a;
+    int b;
+    a = 2;
+    b = 3 * 5 + 2;
+    debug a;
+    debug b;
+    a = b = 5;
+    debug a;
+    debug b;
+}
