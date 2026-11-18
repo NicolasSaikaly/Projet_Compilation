@@ -136,6 +136,23 @@ static Node I(Lexer& lex) {
         }
         return cond;
     }
+
+    if (lex.check(TOK_WHILE)) {
+        // while ( E ) I   se reecrit :   loop { if ( E ) I else break }
+        lex.accept(TOK_LEFTPAREN);
+        Node condition = E(lex);
+        lex.accept(TOK_RIGHTPAREN);
+        Node corps = I(lex);
+
+        Node cond = node_2(ND_COND, condition, corps);
+        ajouter_enfant(cond, node(ND_BREAK));
+        return node_1(ND_LOOP, cond);
+    }
+    if (lex.check(TOK_BREAK)) {
+        // break ;
+        lex.accept(TOK_SEMICOLON);
+        return node(ND_BREAK);
+    }
     Node e = E(lex);
     lex.accept(TOK_SEMICOLON);
     return node_1(ND_DROP, e);

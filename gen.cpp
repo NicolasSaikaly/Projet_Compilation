@@ -1,9 +1,17 @@
 #include <iostream>
 #include <stdexcept>
+#include <vector>
 #include "gen.hpp"
 
 // numero du prochain label de condition (ifend0, ifend1, ...)
 static int labelCond = 0;
+
+// numero du prochain label de boucle (loop0, loop1, ...)
+static int labelLoop = 0;
+
+// numeros des boucles en cours de generation (la derniere est la plus
+// interne) : un break saute a la fin de cette derniere
+static std::vector<int> pileBoucles;
 
 //genere le code d'un noeud et ses enfants
 static void gennode(const Node& n)
@@ -130,6 +138,27 @@ static void gennode(const Node& n)
             }
             break;
         }
+
+        case ND_LOOP:
+        {
+            int num = labelLoop;
+            labelLoop++;
+            pileBoucles.push_back(num);   // on entre dans la boucle
+
+            std::cout << ".loop" << num << "\n";
+            gennode(n.enfants[0]);        // le if (cond) corps else break
+            std::cout << "jump loop" << num << "\n";   // on recommence
+            std::cout << ".loopend" << num << "\n";    // la sortie
+
+            pileBoucles.pop_back();       // on sort de la boucle
+            break;
+        }
+
+        case ND_BREAK:
+            if (pileBoucles.empty())
+                throw std::runtime_error("break en dehors d'une boucle");
+            std::cout << "jump loopend" << pileBoucles.back() << "\n";
+            break;
 
         default:
             throw std::runtime_error("gennode : noeud pas encore gere");

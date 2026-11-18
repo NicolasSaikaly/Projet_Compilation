@@ -27,7 +27,9 @@ enum NodeType {
     ND_AND,       // E && E
     ND_OR,         // E || E
     ND_SEQ,  // suite d'instructions sans portee (int a, b;)
-    ND_COND  // if (E) I [else I] : 2 ou 3 enfants (condition, vrai, faux)
+    ND_COND,  // if (E) I [else I] : 2 ou 3 enfants (condition, vrai, faux)
+    ND_LOOP,// boucle infinie : 1 enfant (le corps, qui contient le break)
+    ND_BREAK// sortie de la boucle la plus proche (pas d'enfant)
 };
 
 struct Node {
