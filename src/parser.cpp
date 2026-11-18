@@ -22,6 +22,26 @@ static Node A(Lexer& lex) {
     throw std::runtime_error("Expression invalide ligne " + std::to_string(lex.courant.ligne));
 }
 
+static Node S(Lexer& lex) {
+    Node cible = A(lex);
+
+    if (!lex.check(TOK_LEFTPAREN)) {
+        return cible;
+    }
+
+    Node appel = node_1(ND_CALL, cible);
+
+    if (!lex.check(TOK_RIGHTPAREN)) {
+        do {
+            ajouter_enfant(appel, E(lex));
+        } while (lex.check(TOK_COMMA));
+
+        lex.accept(TOK_RIGHTPAREN);
+    }
+
+    return appel;
+}
+
 static Node P(Lexer& lex) {
     if (lex.check(TOK_MINUS)) {
         Node p = P(lex);
@@ -31,7 +51,7 @@ static Node P(Lexer& lex) {
         Node p = P(lex);
         return node_1(ND_NOT, p);
     }
-    return A(lex);
+    return S(lex);
 }
 
 struct Operator {
@@ -92,6 +112,13 @@ static Node E(Lexer& lex) {
 }
 
 static Node I(Lexer& lex) {
+
+    if (lex.check(TOK_RETURN)) {
+    Node e = E(lex);
+    lex.accept(TOK_SEMICOLON);
+    return node_1(ND_RET, e);
+    }
+
     if (lex.check(TOK_DEBUG)) {
         Node e = E(lex);
         lex.accept(TOK_SEMICOLON);
@@ -201,6 +228,43 @@ static Node I(Lexer& lex) {
     return node_1(ND_DROP, e);
 }
 
+static Node F(Lexer& lex) {
+    lex.accept(TOK_INT);
+    lex.accept(TOK_IDENT);
+    Node fonction = node_i(ND_FUNC, lex.last.ident);
+    Node bloc = node(ND_BLOCK);
+
+    lex.accept(TOK_LEFTPAREN);
+    if (!lex.check(TOK_RIGHTPAREN)) {
+        do {
+            lex.accept(TOK_INT);
+            lex.accept(TOK_IDENT);
+            ajouter_enfant(bloc, node_i(ND_DECL, lex.last.ident));
+        } while (lex.check(TOK_COMMA));
+        lex.accept(TOK_RIGHTPAREN);
+    }
+
+    ajouter_enfant(bloc, I(lex));
+    ajouter_enfant(fonction, bloc);
+    return fonction;
+}
+
 Node anasynt(Lexer& lex) {
-    return I(lex);
+    Lexer apercu = lex;
+    bool commenceParUneFonction =
+        apercu.check(TOK_INT) &&
+        apercu.check(TOK_IDENT) &&
+        apercu.courant.type == TOK_LEFTPAREN;
+
+    if (!commenceParUneFonction) {
+        Node instruction = I(lex);
+        lex.accept(TOK_EOS);
+        return instruction;
+    }
+
+    Node programme = node(ND_PROGRAM);
+    while (lex.courant.type != TOK_EOS) {
+        ajouter_enfant(programme, F(lex));
+    }
+    return programme;
 }
