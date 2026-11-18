@@ -14,10 +14,38 @@ void Lexer::next()
 {
     last = courant;
 
-    while (pos < source.size() && std::isspace((unsigned char)source[pos]))
+    // on saute les espaces et les commentaires, jusqu'a un vrai caractere
+    while (pos < source.size())
     {
-        if (source[pos] == '\n') ligne++;
-        pos++;
+        if (std::isspace((unsigned char)source[pos]))
+        {
+            if (source[pos] == '\n') ligne++;
+            pos++;
+        }
+        else if (source[pos] == '/' && pos + 1 < source.size() && source[pos + 1] == '/')
+        {
+            // commentaire de ligne : on avance jusqu'a la fin de la ligne
+            // (le '\n' sera saute par le premier cas, ce qui compte la ligne)
+            while (pos < source.size() && source[pos] != '\n')
+                pos++;
+        }
+        else if (source[pos] == '/' && pos + 1 < source.size() && source[pos + 1] == '*')
+        {
+            // commentaire bloc : on saute "/*", puis tout jusqu'a "*/"
+            pos += 2;
+            while (pos + 1 < source.size() && !(source[pos] == '*' && source[pos + 1] == '/'))
+            {
+                if (source[pos] == '\n') ligne++;
+                pos++;
+            }
+            if (pos + 1 >= source.size())
+                throw std::runtime_error("Commentaire non ferme ligne " + std::to_string(ligne));
+            pos += 2; // on saute "*/"
+        }
+        else
+        {
+            break; // un vrai caractere : on sort
+        }
     }
 
     if (pos >= source.size())
