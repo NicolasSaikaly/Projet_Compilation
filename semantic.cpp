@@ -10,7 +10,6 @@ void anasem(Node& n)
 {
     if (n.type == ND_BLOCK)
     {
-        // un bloc ouvre une nouvelle portee
         table.begin();
         for (int i = 0; i < (int)n.enfants.size(); i++)
             anasem(n.enfants[i]);
@@ -20,7 +19,6 @@ void anasem(Node& n)
 
     if (n.type == ND_DECL)
     {
-        // declaration : on cree la variable et on garde son index
         int idx = table.declare(n.ident);
         if (idx == -1)
             throw std::runtime_error("Variable deja declaree : " + n.ident);
@@ -30,7 +28,7 @@ void anasem(Node& n)
 
     if (n.type == ND_IDENT)
     {
-        // utilisation : on retrouve la declaration, et on devient une ref
+        // ident -> ref
         int idx = table.find(n.ident);
         if (idx == -1)
             throw std::runtime_error("Variable non declaree : " + n.ident);
@@ -39,7 +37,7 @@ void anasem(Node& n)
         return;
     }
 
-    // tous les autres noeuds : on descend dans les enfants
+    // autres noeuds : on descend
     for (int i = 0; i < (int)n.enfants.size(); i++)
         anasem(n.enfants[i]);
 }

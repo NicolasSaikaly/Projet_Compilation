@@ -130,7 +130,6 @@ static Node I(Lexer& lex) {
         Node corps = I(lex);
         Node cond = node_2(ND_COND, condition, corps);
 
-        // un else eventuel devient un troisieme enfant
         if (lex.check(TOK_ELSE)) {
             ajouter_enfant(cond, I(lex));
         }
@@ -158,10 +157,9 @@ static Node I(Lexer& lex) {
         lex.accept(TOK_RIGHTPAREN);
         lex.accept(TOK_SEMICOLON);
 
-        // if (!condition) break;
         Node test = node_2(ND_COND, node_1(ND_NOT, condition), node(ND_BREAK));
 
-        // le corps puis le test, l'un apres l'autre (ND_SEQ : pas de nouvelle portee)
+        // le corps puis le test, l'un apres l'autre
         Node suite = node(ND_SEQ);
         ajouter_enfant(suite, corps);
         ajouter_enfant(suite, test);
@@ -181,23 +179,19 @@ static Node I(Lexer& lex) {
         lex.accept(TOK_RIGHTPAREN);
         Node corps = I(lex);
 
-        // le corps puis l'incrementation
         Node suite = node(ND_SEQ);
         ajouter_enfant(suite, corps);
         ajouter_enfant(suite, incr);
 
-        // if (cond) { corps ; incr } else break
         Node cond = node_2(ND_COND, condition, suite);
         ajouter_enfant(cond, node(ND_BREAK));
 
-        // l'init, puis la boucle
         Node tout = node(ND_SEQ);
         ajouter_enfant(tout, init);
         ajouter_enfant(tout, node_1(ND_LOOP, cond));
         return tout;
     }
     if (lex.check(TOK_BREAK)) {
-        // break ;
         lex.accept(TOK_SEMICOLON);
         return node(ND_BREAK);
     }

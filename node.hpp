@@ -3,11 +3,11 @@
 #include <vector>
 
 enum NodeType {
-    ND_CONST,  // (pas d'enfant)
-    ND_IDENT, // le nom dans .ident
-    ND_REF,  // resolue par la semantique
-    ND_NEG,   // -P (1 enfant)
-    ND_NOT,   // !P (1 enfant)
+    ND_CONST, 
+    ND_IDENT, 
+    ND_REF,  
+    ND_NEG,   
+    ND_NOT,  
     ND_ADD,
     ND_SUB,
     ND_MUL,
@@ -18,18 +18,18 @@ enum NodeType {
     ND_DEBUG,    // debug E; (1 enfant : l'expression à afficher)
     ND_BLOCK,
     ND_DECL,
-    ND_EQ,        // E == E
-    ND_NOTEQ,     // E != E
-    ND_LOWER,     // E < E
-    ND_LOWEREQ,   // E <= E
-    ND_GREATER,   // E > E
-    ND_GREATEREQ, // E >= E
-    ND_AND,       // E && E
-    ND_OR,         // E || E
-    ND_SEQ,  // suite d'instructions sans portee (int a, b;)
-    ND_COND,  // if (E) I [else I] : 2 ou 3 enfants (condition, vrai, faux)
-    ND_LOOP,// boucle infinie : 1 enfant (le corps, qui contient le break)
-    ND_BREAK// sortie de la boucle la plus proche (pas d'enfant)
+    ND_EQ,        
+    ND_NOTEQ,   
+    ND_LOWER,     
+    ND_LOWEREQ,   
+    ND_GREATER,   
+    ND_GREATEREQ, 
+    ND_AND,       
+    ND_OR,        
+    ND_SEQ,    // int a, b; (sans portee)
+    ND_COND,  // if : condition, vrai, [faux]
+    ND_LOOP,  // boucle infinie
+    ND_BREAK
 };
 
 struct Node {

@@ -14,7 +14,7 @@ void Lexer::next()
 {
     last = courant;
 
-    // on saute les espaces et les commentaires, jusqu'a un vrai caractere
+    // espaces et commentaires
     while (pos < source.size())
     {
         if (std::isspace((unsigned char)source[pos]))
@@ -24,14 +24,13 @@ void Lexer::next()
         }
         else if (source[pos] == '/' && pos + 1 < source.size() && source[pos + 1] == '/')
         {
-            // commentaire de ligne : on avance jusqu'a la fin de la ligne
-            // (le '\n' sera saute par le premier cas, ce qui compte la ligne)
+            // commentaire de ligne (le \n est compté par le cas des espaces)
             while (pos < source.size() && source[pos] != '\n')
                 pos++;
         }
         else if (source[pos] == '/' && pos + 1 < source.size() && source[pos + 1] == '*')
         {
-            // commentaire bloc : on saute "/*", puis tout jusqu'a "*/"
+            // commentaire bloc
             pos += 2;
             while (pos + 1 < source.size() && !(source[pos] == '*' && source[pos + 1] == '/'))
             {
@@ -40,11 +39,11 @@ void Lexer::next()
             }
             if (pos + 1 >= source.size())
                 throw std::runtime_error("Commentaire non ferme ligne " + std::to_string(ligne));
-            pos += 2; // on saute "*/"
+            pos += 2;
         }
         else
         {
-            break; // un vrai caractere : on sort
+            break;
         }
     }
 
@@ -57,7 +56,7 @@ void Lexer::next()
     char c = source[pos];
 
     switch (c)
-    { // operateur à 1 ou 2 caracteres
+    {
         case '+': courant = Token{TOK_PLUS, "", 0, ligne}; pos++; return;
         case '-': courant = Token{TOK_MINUS, "", 0, ligne}; pos++; return;
         case '*': courant = Token{TOK_STAR, "", 0, ligne}; pos++; return;
@@ -132,7 +131,6 @@ void Lexer::next()
 
     }
 
-    //nombres
     if (std::isdigit((unsigned char)c)) {
         int val = 0;
         while (pos < source.size() && std::isdigit((unsigned char)source[pos])) {

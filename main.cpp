@@ -8,7 +8,6 @@
 #include <stdexcept>
 
 int main(int argc, char* argv[]) {
-    // il faut exactement un argument : le fichier a compiler
     if (argc != 2) {
         std::cerr << "Usage : " << argv[0] << " fichier.c" << std::endl;
         return 1;
@@ -23,8 +22,7 @@ int main(int argc, char* argv[]) {
     std::stringstream ss;
     ss << f.rdbuf();
 
-    // toutes les erreurs du compilateur sont des std::runtime_error :
-    // on affiche le message sur la sortie d'erreur et on sort avec le code 1
+    // toutes les erreurs du compilateur arrivent ici
     try {
         Lexer lex;
         lex.init(ss.str());
