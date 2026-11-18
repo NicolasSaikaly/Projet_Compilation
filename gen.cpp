@@ -24,6 +24,30 @@ static void gennode(const Node& n)
                 gennode(n.enfants[i]);
             break;
 
+        case ND_ADD:
+        case ND_SUB:
+        case ND_MUL:
+        case ND_DIV:
+        case ND_MOD:
+            // on empile d'abord l'operande de gauche, puis celui de droite
+            gennode(n.enfants[0]);
+            gennode(n.enfants[1]);
+
+            // puis l'instruction qui depile les deux et empile le resultat
+            if (n.type == ND_ADD) std::cout << "add\n";
+            if (n.type == ND_SUB) std::cout << "sub\n";
+            if (n.type == ND_MUL) std::cout << "mul\n";
+            if (n.type == ND_DIV) std::cout << "div\n";
+            if (n.type == ND_MOD) std::cout << "mod\n";
+            break;
+
+        case ND_DROP:
+            // une expression utilisee comme instruction (E ;) laisse une
+            // valeur sur la pile : on la jette
+            gennode(n.enfants[0]);
+            std::cout << "drop 1\n";
+            break;
+
         default:
             throw std::runtime_error("gennode : noeud pas encore gere");
     }
