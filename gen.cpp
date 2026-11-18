@@ -47,15 +47,15 @@ static void gennode(const Node& n)
             gennode(n.enfants[0]);
             std::cout << "drop 1\n";
             break;
-        
+
         case ND_NEG:
             // pas d'instruction "neg" dans msm : -x s'ecrit 0 - x
             std::cout << "push 0\n";
             gennode(n.enfants[0]);
             std::cout << "sub\n";
             break;
-        
-                case ND_NOT:
+
+        case ND_NOT:
             // !x : on calcule x, puis not
             gennode(n.enfants[0]);
             std::cout << "not\n";
@@ -82,19 +82,35 @@ static void gennode(const Node& n)
             if (n.type == ND_OR)        std::cout << "or\n";
             break;
 
+        case ND_DECL:
+            // une declaration ne genere aucun code
+            break;
+
+        case ND_REF:
+            // lire une variable : on empile sa valeur
+            std::cout << "get " << n.index << "\n";
+            break;
+
+        case ND_ASSIGN:
+            // a = E : on calcule E, on garde une copie (le resultat de
+            // l'affectation), et on range l'autre dans la variable
+            gennode(n.enfants[1]);
+            std::cout << "dup\n";
+            std::cout << "set " << n.enfants[0].index << "\n";
+            break;
+
         default:
             throw std::runtime_error("gennode : noeud pas encore gere");
     }
 }
 
-void gencode(const Node& arbre)
+// nbvar : nombre de variables du programme (donne par l'analyse semantique)
+void gencode(const Node& arbre, int nbvar)
 {
     std::cout << ".start\n";
 
-    // on reserve la place des variables au debut
-    // pour l'instant il n'y a pas de variables : 0
-    // (a l'etape des variables, ce 0 deviendra le nombre de variables)
-    std::cout << "resn 0\n";
+    // on reserve la place de toutes les variables au debut
+    std::cout << "resn " << nbvar << "\n";
 
     gennode(arbre);
     std::cout << "halt\n";

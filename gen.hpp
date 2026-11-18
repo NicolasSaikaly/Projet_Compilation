@@ -4,6 +4,6 @@
 #include "node.hpp"
 
 //ecrit le code assembleur MSM du prog sur la sortie standard
-void gencode(const Node& arbre);
+void gencode(const Node& arbre, int nbvar);
 
 #endif
