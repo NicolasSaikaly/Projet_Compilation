@@ -42,14 +42,26 @@ struct Operator {
 };
 
 static const Operator OP[] = {
-    {TOK_STAR,    7, 1, ND_MUL},
-    {TOK_SLASH,   7, 1, ND_DIV},
-    {TOK_PERCENT, 7, 1, ND_MOD},
+    {TOK_STAR,      7, 1, ND_MUL},
+    {TOK_SLASH,     7, 1, ND_DIV},
+    {TOK_PERCENT,   7, 1, ND_MOD},
 
-    {TOK_PLUS,    6, 1, ND_ADD},
-    {TOK_MINUS,   6, 1, ND_SUB},
+    {TOK_PLUS,      6, 1, ND_ADD},
+    {TOK_MINUS,     6, 1, ND_SUB},
 
-    {TOK_ASSIGN,  1, 0, ND_ASSIGN}
+    {TOK_LOWER,     5, 1, ND_LOWER},
+    {TOK_LOWEREQ,   5, 1, ND_LOWEREQ},
+    {TOK_GREATER,   5, 1, ND_GREATER},
+    {TOK_GREATEREQ, 5, 1, ND_GREATEREQ},
+
+    {TOK_EQ,        4, 1, ND_EQ},
+    {TOK_NOTEQ,     4, 1, ND_NOTEQ},
+
+    {TOK_AND,       3, 1, ND_AND},
+
+    {TOK_OR,        2, 1, ND_OR},
+
+    {TOK_ASSIGN,    1, 0, ND_ASSIGN}
 };
 static const int nbop = sizeof(OP) / sizeof(OP[0]);
 

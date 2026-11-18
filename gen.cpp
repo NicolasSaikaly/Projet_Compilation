@@ -54,6 +54,33 @@ static void gennode(const Node& n)
             gennode(n.enfants[0]);
             std::cout << "sub\n";
             break;
+        
+                case ND_NOT:
+            // !x : on calcule x, puis not
+            gennode(n.enfants[0]);
+            std::cout << "not\n";
+            break;
+
+        case ND_EQ:
+        case ND_NOTEQ:
+        case ND_LOWER:
+        case ND_LOWEREQ:
+        case ND_GREATER:
+        case ND_GREATEREQ:
+        case ND_AND:
+        case ND_OR:
+            gennode(n.enfants[0]);
+            gennode(n.enfants[1]);
+
+            if (n.type == ND_EQ)        std::cout << "cmpeq\n";
+            if (n.type == ND_NOTEQ)     std::cout << "cmpne\n";
+            if (n.type == ND_LOWER)     std::cout << "cmplt\n";
+            if (n.type == ND_LOWEREQ)   std::cout << "cmple\n";
+            if (n.type == ND_GREATER)   std::cout << "cmpgt\n";
+            if (n.type == ND_GREATEREQ) std::cout << "cmpge\n";
+            if (n.type == ND_AND)       std::cout << "and\n";
+            if (n.type == ND_OR)        std::cout << "or\n";
+            break;
 
         default:
             throw std::runtime_error("gennode : noeud pas encore gere");
