@@ -17,7 +17,15 @@ enum NodeType {
     ND_MOD,
     ND_DEBUG,    // debug E; (1 enfant : l'expression à afficher)
     ND_BLOCK,
-    ND_DECL
+    ND_DECL,
+    ND_EQ,        // E == E
+    ND_NOTEQ,     // E != E
+    ND_LOWER,     // E < E
+    ND_LOWEREQ,   // E <= E
+    ND_GREATER,   // E > E
+    ND_GREATEREQ, // E >= E
+    ND_AND,       // E && E
+    ND_OR         // E || E
 };
 
 struct Node {

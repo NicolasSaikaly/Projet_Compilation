@@ -57,6 +57,14 @@ std::string nodeTypeToString(NodeType type) {
         case ND_DROP:  return "DROP";
         case ND_BLOCK: return "BLOCK";
         case ND_DECL:  return "DECL";
+        case ND_EQ: return "EQ";
+        case ND_NOTEQ: return "NOTEQ";
+        case ND_LOWER: return "LOWER";
+        case ND_LOWEREQ: return "LOWEREQ";
+        case ND_GREATER: return "GREATER";
+        case ND_GREATEREQ: return "GREATEREQ";
+        case ND_AND: return "AND";
+        case ND_OR: return "OR";
     }
     return "?";
 }
