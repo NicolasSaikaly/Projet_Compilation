@@ -123,12 +123,18 @@ static Node I(Lexer& lex) {
         return seq;
     }
     if (lex.check(TOK_IF)) {
-        // if ( E ) I
+        // if ( E ) I [ else I ]
         lex.accept(TOK_LEFTPAREN);
         Node condition = E(lex);
         lex.accept(TOK_RIGHTPAREN);
         Node corps = I(lex);
-        return node_2(ND_COND, condition, corps);
+        Node cond = node_2(ND_COND, condition, corps);
+
+        // un else eventuel devient un troisieme enfant
+        if (lex.check(TOK_ELSE)) {
+            ajouter_enfant(cond, I(lex));
+        }
+        return cond;
     }
     Node e = E(lex);
     lex.accept(TOK_SEMICOLON);

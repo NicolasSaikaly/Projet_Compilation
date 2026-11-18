@@ -106,15 +106,28 @@ static void gennode(const Node& n)
 
         case ND_COND:
         {
-            // on prend notre numero avant de generer le corps,
+            // on prend notre numero avant de generer les corps,
             // pour que les if imbriques aient des numeros plus grands
             int num = labelCond;
             labelCond++;
 
             gennode(n.enfants[0]);                      // la condition
-            std::cout << "jumpf ifend" << num << "\n";  // faux : on saute le corps
-            gennode(n.enfants[1]);                      // le corps
-            std::cout << ".ifend" << num << "\n";       // la fin du if
+            std::cout << "jumpf ifend" << num << "\n";  // faux : on saute le corps vrai
+            gennode(n.enfants[1]);                      // le corps vrai
+
+            if (n.enfants.size() == 3)
+            {
+                // avec else : on saute le else apres le corps vrai
+                std::cout << "jump skipelse" << num << "\n";
+                std::cout << ".ifend" << num << "\n";
+                gennode(n.enfants[2]);                  // le corps du else
+                std::cout << ".skipelse" << num << "\n";
+            }
+            else
+            {
+                // sans else : la fin du if est juste apres le corps
+                std::cout << ".ifend" << num << "\n";
+            }
             break;
         }
 
