@@ -1,0 +1,182 @@
+.main
+resn 0
+push 1
+push 2
+add
+push 4
+cmplt
+dbg
+push 1
+push 2
+push 3
+mul
+add
+push 7
+cmpeq
+dbg
+push 2
+push 3
+mul
+push 6
+cmpeq
+push 1
+push 1
+add
+push 2
+cmpeq
+and
+dbg
+push 1
+push 1
+add
+push 2
+cmpeq
+push 0
+or
+dbg
+push 3
+push 1
+sub
+push 1
+cmpgt
+push 2
+push 2
+mul
+push 5
+cmplt
+and
+dbg
+push 1
+push 1
+cmpeq
+push 2
+push 2
+cmpeq
+and
+push 3
+push 4
+cmpeq
+or
+dbg
+push 1
+push 2
+cmpeq
+push 2
+push 2
+cmpeq
+push 3
+push 3
+cmpeq
+and
+or
+dbg
+push 0
+push 2
+sub
+push 3
+mul
+push 0
+push 5
+sub
+cmplt
+dbg
+push 1
+not
+push 1
+add
+dbg
+push 1
+push 1
+add
+not
+push 1
+add
+dbg
+push 10
+push 3
+mod
+push 1
+cmpeq
+dbg
+push 10
+push 3
+div
+push 3
+cmpeq
+push 10
+push 3
+mod
+push 1
+cmpeq
+and
+dbg
+push 1
+push 2
+push 3
+mul
+add
+push 4
+push 2
+div
+sub
+push 10
+cmplt
+push 0
+or
+dbg
+push 1
+push 2
+add
+push 3
+push 4
+sub
+mul
+push 0
+cmplt
+dbg
+push 2
+push 3
+push 4
+mul
+add
+push 14
+cmpge
+push 2
+push 3
+push 4
+mul
+add
+push 14
+cmple
+and
+dbg
+push 1
+push 2
+cmplt
+push 1
+cmpeq
+dbg
+push 6
+push 2
+div
+push 1
+push 2
+add
+mul
+dbg
+push 0
+push 3
+sub
+push 2
+mod
+push 0
+push 1
+sub
+cmpeq
+dbg
+push 0
+ret
+.start
+prep main
+call 0
+halt

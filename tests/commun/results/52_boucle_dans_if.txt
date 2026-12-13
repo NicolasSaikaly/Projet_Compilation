@@ -1,0 +1,142 @@
+.main
+resn 1
+push 1
+jumpf ifend0
+push 0
+dup
+set 0
+drop 1
+.loop0
+get 0
+push 3
+cmplt
+jumpf ifend1
+get 0
+dbg
+get 0
+push 1
+add
+dup
+set 0
+drop 1
+jump skipelse1
+.ifend1
+jump loopend0
+.skipelse1
+jump loop0
+.loopend0
+jump skipelse0
+.ifend0
+.loop1
+push 1
+jumpf ifend2
+push 99
+dbg
+jump skipelse2
+.ifend2
+jump loopend1
+.skipelse2
+jump loop1
+.loopend1
+.skipelse0
+push 0
+jumpf ifend3
+.loop2
+push 1
+jumpf ifend4
+push 1
+dbg
+jump skipelse4
+.ifend4
+jump loopend2
+.skipelse4
+jump loop2
+.loopend2
+jump skipelse3
+.ifend3
+push 2
+dbg
+.skipelse3
+push 1
+jumpf ifend5
+push 0
+dup
+set 0
+drop 1
+.loop3
+get 0
+push 3
+cmplt
+jumpf ifend6
+get 0
+push 10
+mul
+dbg
+get 0
+push 1
+add
+dup
+set 0
+drop 1
+jump skipelse6
+.ifend6
+jump loopend3
+.skipelse6
+jump loop3
+.loopend3
+jump skipelse5
+.ifend5
+push 9
+dbg
+.skipelse5
+push 0
+jumpf ifend7
+.loop4
+push 7
+dbg
+push 1
+not
+jumpf ifend8
+jump loopend4
+.ifend8
+jump loop4
+.loopend4
+jump skipelse7
+.ifend7
+push 3
+dbg
+.skipelse7
+push 0
+dup
+set 0
+drop 1
+get 0
+push 0
+cmpeq
+jumpf ifend9
+.loop5
+get 0
+push 3
+cmplt
+jumpf ifend10
+get 0
+push 1
+add
+dup
+set 0
+drop 1
+jump skipelse10
+.ifend10
+jump loopend5
+.skipelse10
+jump loop5
+.loopend5
+.ifend9
+get 0
+dbg
+push 0
+ret
+.start
+prep main
+call 0
+halt

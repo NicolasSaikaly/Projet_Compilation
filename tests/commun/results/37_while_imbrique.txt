@@ -1,0 +1,110 @@
+.main
+resn 3
+push 1
+dup
+set 0
+drop 1
+.loop0
+get 0
+push 3
+cmple
+jumpf ifend0
+push 1
+dup
+set 1
+drop 1
+.loop1
+get 1
+push 3
+cmple
+jumpf ifend1
+get 0
+push 10
+mul
+get 1
+add
+dbg
+get 1
+push 1
+add
+dup
+set 1
+drop 1
+jump skipelse1
+.ifend1
+jump loopend1
+.skipelse1
+jump loop1
+.loopend1
+get 0
+push 1
+add
+dup
+set 0
+drop 1
+jump skipelse0
+.ifend0
+jump loopend0
+.skipelse0
+jump loop0
+.loopend0
+push 0
+dup
+set 2
+drop 1
+push 1
+dup
+set 0
+drop 1
+.loop2
+get 0
+push 4
+cmple
+jumpf ifend2
+push 1
+dup
+set 1
+drop 1
+.loop3
+get 1
+get 0
+cmple
+jumpf ifend3
+get 2
+get 1
+add
+dup
+set 2
+drop 1
+get 1
+push 1
+add
+dup
+set 1
+drop 1
+jump skipelse3
+.ifend3
+jump loopend3
+.skipelse3
+jump loop3
+.loopend3
+get 0
+push 1
+add
+dup
+set 0
+drop 1
+jump skipelse2
+.ifend2
+jump loopend2
+.skipelse2
+jump loop2
+.loopend2
+get 2
+dbg
+push 0
+ret
+.start
+prep main
+call 0
+halt

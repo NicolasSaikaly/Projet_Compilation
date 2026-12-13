@@ -13,4 +13,9 @@ build/%.o: src/%.cpp
 clean:
 	rm -rf build compilateur out.txt
 
+test: compilateur
+	./test.sh
+	R=tests/perso ./test.sh
+	./test_erreurs.sh
+
 -include $(OBJ:.o=.d)

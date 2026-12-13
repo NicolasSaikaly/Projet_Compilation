@@ -1,0 +1,26 @@
+.show
+resn 0
+get 0
+dbg
+push 0
+ret
+push 0
+ret
+.main
+resn 0
+prep show
+push 5
+call 1
+drop 1
+prep show
+push 6
+call 1
+drop 1
+push 0
+ret
+push 0
+ret
+.start
+prep main
+call 0
+halt

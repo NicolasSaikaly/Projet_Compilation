@@ -30,10 +30,17 @@ enum NodeType {
     ND_COND,  // if : condition, vrai, [faux]
     ND_LOOP,  // boucle infinie
     ND_BREAK,
+<<<<<<< HEAD
     ND_CALL,
     ND_FUNC,
     ND_RET,
     ND_PROGRAM
+=======
+    ND_PROG,
+    ND_FUNC,
+    ND_CALL,
+    ND_RETURN
+>>>>>>> 04d09b5633bfd2e21d4d0cda5987cc6c1f9f7f16
 };
 
 struct Node {
