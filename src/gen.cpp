@@ -144,16 +144,32 @@ static void gennode(const Node& n)
             std::cout << "jump loopend" << pileBoucles.back() << "\n";
             break;
 
+        case ND_PROG:
+            for (int i = 0; i < (int)n.enfants.size(); i++)
+                gennode(n.enfants[i]);
+            // point d'entree
+            std::cout << ".start\n";
+            std::cout << "prep main\n";
+            std::cout << "call 0\n";
+            std::cout << "halt\n";
+            break;
+
+        case ND_FUNC:
+            std::cout << "." << n.ident << "\n";
+            std::cout << "resn " << n.valeur << "\n";
+            for (int i = 0; i < (int)n.enfants.size(); i++)
+                gennode(n.enfants[i]);
+            // return 0 implicite
+            std::cout << "push 0\n";
+            std::cout << "ret\n";
+            break;
+
         default:
             throw std::runtime_error("gennode : noeud pas encore gere");
     }
 }
 
-void gencode(const Node& arbre, int nbvar)
+void gencode(const Node& arbre)
 {
-    std::cout << ".start\n";
-    // place des variables, reservee une seule fois au debut
-    std::cout << "resn " << nbvar << "\n";
     gennode(arbre);
-    std::cout << "halt\n";
 }

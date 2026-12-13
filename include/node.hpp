@@ -29,7 +29,9 @@ enum NodeType {
     ND_SEQ,    // int a, b; (sans portee)
     ND_COND,  // if : condition, vrai, [faux]
     ND_LOOP,  // boucle infinie
-    ND_BREAK
+    ND_BREAK,
+    ND_PROG,
+    ND_FUNC
 };
 
 struct Node {

@@ -201,6 +201,28 @@ static Node I(Lexer& lex) {
     return node_1(ND_DROP, e);
 }
 
+static Node F(Lexer& lex)
+{
+    lex.accept(TOK_INT);
+    if (lex.courant.type != TOK_IDENT) {
+        throw std::runtime_error("Nom de fonction attendu, ligne " + std::to_string(lex.courant.ligne));
+    }
+    Node fonction = node_i(ND_FUNC, lex.courant.ident);
+    lex.next();
+    lex.accept(TOK_LEFTPAREN);
+    lex.accept(TOK_RIGHTPAREN);
+
+    if (lex.courant.type != TOK_LBRACE) {
+        throw std::runtime_error("{ attendu apres la fonction, ligne " + std::to_string(lex.courant.ligne));
+    }
+    ajouter_enfant(fonction, I(lex));
+    return fonction;
+}
+
 Node anasynt(Lexer& lex) {
-    return I(lex);
+    Node prog = node(ND_PROG);
+    while (lex.courant.type != TOK_EOS) {
+        ajouter_enfant(prog, F(lex));
+    }
+    return prog;
 }

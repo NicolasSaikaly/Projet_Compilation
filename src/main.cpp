@@ -29,7 +29,7 @@ int main(int argc, char* argv[]) {
 
         Node arbre = anasynt(lex);
         anasem(arbre);
-        gencode(arbre, nbvar());
+        gencode(arbre);
     }
     catch (const std::runtime_error& e) {
         std::cerr << "Erreur : " << e.what() << std::endl;

@@ -3,11 +3,39 @@
 #include "semantic.hpp"
 #include "symbol.hpp"
 
-// la table des symboles du programme (visible seulement dans ce fichier)
 static SymbolTable table;
 
 void anasem(Node& n)
 {
+    if (n.type == ND_PROG)
+    {
+        bool main_trouve = false;
+        for (int i = 0; i < (int)n.enfants.size(); i++)
+        {
+            anasem(n.enfants[i]);
+            if (n.enfants[i].ident == "main")
+                main_trouve = true;
+        }
+        if (!main_trouve)
+            throw std::runtime_error("Pas de fonction main");
+        return;
+    }
+
+    if (n.type == ND_FUNC)
+    {
+        // chaque fonction a sa table : les index repartent de 0
+        table = SymbolTable();
+        table.begin();
+        for (int i = 0; i < (int)n.enfants.size(); i++)
+            anasem(n.enfants[i]);
+        table.end();
+
+        // nombre de variables locales, pour le resn (sans les parametres)
+        int nb_params = (int)n.enfants.size() - 1;
+        n.valeur = table.count() - nb_params;
+        return;
+    }
+
     if (n.type == ND_BLOCK)
     {
         table.begin();
@@ -28,7 +56,6 @@ void anasem(Node& n)
 
     if (n.type == ND_IDENT)
     {
-        // ident -> ref
         int idx = table.find(n.ident);
         if (idx == -1)
             throw std::runtime_error("Variable non declaree : " + n.ident);
@@ -40,9 +67,4 @@ void anasem(Node& n)
     // autres noeuds : on descend
     for (int i = 0; i < (int)n.enfants.size(); i++)
         anasem(n.enfants[i]);
-}
-
-int nbvar()
-{
-    return table.count();
 }

@@ -69,6 +69,8 @@ std::string nodeTypeToString(NodeType type) {
         case ND_COND: return "COND";
         case ND_LOOP: return "LOOP";
         case ND_BREAK: return "BREAK";
+        case ND_PROG: return "PROG";
+        case ND_FUNC: return "FUNC";
     }
     return "?";
 }
