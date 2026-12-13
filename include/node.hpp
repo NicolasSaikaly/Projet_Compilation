@@ -31,7 +31,9 @@ enum NodeType {
     ND_LOOP,  // boucle infinie
     ND_BREAK,
     ND_PROG,
-    ND_FUNC
+    ND_FUNC,
+    ND_CALL,
+    ND_RETURN
 };
 
 struct Node {

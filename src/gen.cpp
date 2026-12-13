@@ -164,6 +164,18 @@ static void gennode(const Node& n)
             std::cout << "ret\n";
             break;
 
+        case ND_CALL:
+            std::cout << "prep " << n.ident << "\n";
+            for (int i = 0; i < (int)n.enfants.size(); i++)
+                gennode(n.enfants[i]);
+            std::cout << "call " << n.enfants.size() << "\n";
+            break;
+
+        case ND_RETURN:
+            gennode(n.enfants[0]);
+            std::cout << "ret\n";
+            break;
+
         default:
             throw std::runtime_error("gennode : noeud pas encore gere");
     }

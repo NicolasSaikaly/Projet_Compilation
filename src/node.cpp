@@ -71,6 +71,8 @@ std::string nodeTypeToString(NodeType type) {
         case ND_BREAK: return "BREAK";
         case ND_PROG: return "PROG";
         case ND_FUNC: return "FUNC";
+        case ND_CALL: return "CALL";
+        case ND_RETURN: return "RETURN";
     }
     return "?";
 }

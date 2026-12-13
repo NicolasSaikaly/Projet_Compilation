@@ -12,6 +12,18 @@ static Node A(Lexer& lex) {
     if (lex.courant.type == TOK_IDENT) {
         std::string nom = lex.courant.ident;
         lex.next();
+
+        if (lex.check(TOK_LEFTPAREN)) {
+            Node appel = node_i(ND_CALL, nom);
+            if (lex.courant.type != TOK_RIGHTPAREN) {
+                do {
+                    ajouter_enfant(appel, E(lex));
+                } while (lex.check(TOK_COMMA));
+            }
+            lex.accept(TOK_RIGHTPAREN);
+            return appel;
+        }
+
         return node_i(ND_IDENT, nom);
     }
     if (lex.check(TOK_LEFTPAREN)) {
@@ -196,6 +208,13 @@ static Node I(Lexer& lex) {
         return node(ND_BREAK);
     }
 
+    if (lex.check(TOK_RETURN)) {
+        // return E
+        Node e = E(lex);
+        lex.accept(TOK_SEMICOLON);
+        return node_1(ND_RETURN, e);
+    }
+
     Node e = E(lex);
     lex.accept(TOK_SEMICOLON);
     return node_1(ND_DROP, e);
@@ -210,6 +229,16 @@ static Node F(Lexer& lex)
     Node fonction = node_i(ND_FUNC, lex.courant.ident);
     lex.next();
     lex.accept(TOK_LEFTPAREN);
+    if (lex.courant.type != TOK_RIGHTPAREN) {
+        do {
+            lex.accept(TOK_INT);
+            if (lex.courant.type != TOK_IDENT) {
+                throw std::runtime_error("Nom de parametre attendu, ligne " + std::to_string(lex.courant.ligne));
+            }
+            ajouter_enfant(fonction, node_i(ND_DECL, lex.courant.ident));
+            lex.next();
+        } while (lex.check(TOK_COMMA));
+    }
     lex.accept(TOK_RIGHTPAREN);
 
     if (lex.courant.type != TOK_LBRACE) {
