@@ -1,0 +1,43 @@
+.main
+resn 0
+push 1
+dbg
+push 2
+dbg
+push 3
+push 4
+push 5
+mul
+add
+dbg
+push 6
+dbg
+push 7
+dbg
+push 8
+dbg
+push 9
+dbg
+push 10
+push 2
+div
+dbg
+push 1
+push 2
+add
+push 3
+mul
+dbg
+push 0
+push 1
+sub
+dbg
+push 0
+not
+dbg
+push 0
+ret
+.start
+prep main
+call 0
+halt

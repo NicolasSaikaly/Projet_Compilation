@@ -1,0 +1,180 @@
+.main
+resn 2
+push 3
+dup
+set 0
+drop 1
+push 4
+dup
+set 1
+drop 1
+get 0
+get 1
+cmplt
+jumpf ifend0
+push 1
+dbg
+.ifend0
+get 0
+get 1
+cmpgt
+jumpf ifend1
+push 2
+dbg
+.ifend1
+get 0
+push 3
+cmpeq
+get 1
+push 4
+cmpeq
+and
+jumpf ifend2
+push 3
+dbg
+.ifend2
+get 0
+push 3
+cmpeq
+get 1
+push 5
+cmpeq
+and
+jumpf ifend3
+push 4
+dbg
+.ifend3
+get 0
+push 9
+cmpeq
+get 1
+push 4
+cmpeq
+or
+jumpf ifend4
+push 5
+dbg
+.ifend4
+get 0
+push 9
+cmpeq
+get 1
+push 9
+cmpeq
+or
+jumpf ifend5
+push 6
+dbg
+.ifend5
+get 0
+get 1
+cmpeq
+not
+jumpf ifend6
+push 7
+dbg
+.ifend6
+get 0
+get 1
+cmpne
+jumpf ifend7
+push 8
+dbg
+.ifend7
+get 0
+push 1
+add
+get 1
+cmpeq
+jumpf ifend8
+push 9
+dbg
+.ifend8
+get 0
+get 1
+mul
+push 12
+cmpeq
+jumpf ifend9
+push 10
+dbg
+.ifend9
+get 0
+jumpf ifend10
+push 11
+dbg
+.ifend10
+get 0
+push 3
+sub
+jumpf ifend11
+push 12
+dbg
+.ifend11
+get 0
+push 3
+sub
+jumpf ifend12
+push 13
+dbg
+jump skipelse12
+.ifend12
+push 14
+dbg
+.skipelse12
+push 0
+dup
+set 0
+jumpf ifend13
+push 15
+dbg
+jump skipelse13
+.ifend13
+push 16
+dbg
+.skipelse13
+get 0
+dbg
+push 5
+dup
+set 0
+jumpf ifend14
+push 17
+dbg
+.ifend14
+get 0
+dbg
+get 1
+push 4
+sub
+dup
+set 1
+push 0
+cmpeq
+jumpf ifend15
+push 18
+dbg
+.ifend15
+get 1
+dbg
+get 0
+get 1
+cmplt
+get 0
+get 1
+cmpgt
+get 0
+push 5
+cmpeq
+and
+or
+jumpf ifend16
+push 19
+dbg
+.ifend16
+push 0
+ret
+.start
+prep main
+call 0
+halt

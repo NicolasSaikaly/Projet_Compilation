@@ -1,0 +1,316 @@
+.main
+resn 0
+push 9999999
+dbg
+push 1
+drop 1
+push 0
+push 1
+sub
+push 3
+add
+drop 1
+push 6
+push 3
+sub
+drop 1
+push 4
+push 2
+push 6
+mul
+add
+push 3
+push 4
+mul
+sub
+drop 1
+push 14
+push 0
+push 14
+sub
+push 0
+push 1
+sub
+mul
+add
+push 23
+sub
+drop 1
+push 14
+push 2
+div
+push 0
+push 1
+sub
+push 0
+push 1
+sub
+push 2
+add
+mul
+add
+drop 1
+push 16
+push 0
+push 1
+sub
+add
+push 26
+push 13
+div
+mul
+push 7
+mod
+push 7
+add
+push 30
+push 7
+mod
+sub
+dbg
+push 9999999
+dbg
+push 1
+push 1
+cmpeq
+drop 1
+push 1
+push 2
+cmpeq
+drop 1
+push 1
+push 1
+cmpne
+drop 1
+push 1
+push 2
+cmpne
+drop 1
+push 1
+push 1
+cmplt
+drop 1
+push 1
+push 2
+cmplt
+drop 1
+push 1
+push 1
+cmple
+drop 1
+push 1
+push 2
+cmple
+drop 1
+push 1
+push 1
+cmpgt
+drop 1
+push 2
+push 1
+cmpgt
+drop 1
+push 1
+push 2
+cmpgt
+drop 1
+push 1
+push 1
+cmpge
+drop 1
+push 1
+push 2
+cmpge
+drop 1
+push 9999999
+dbg
+push 1
+push 1
+and
+drop 1
+push 1
+push 0
+and
+drop 1
+push 3
+push 1
+and
+drop 1
+push 1
+push 1
+or
+drop 1
+push 1
+push 0
+or
+drop 1
+push 3
+push 1
+or
+drop 1
+push 1
+push 1
+cmpeq
+push 1
+push 1
+cmpeq
+and
+drop 1
+push 1
+push 2
+cmpeq
+push 1
+push 1
+cmpeq
+and
+drop 1
+push 1
+push 1
+cmpeq
+push 1
+push 1
+cmpeq
+or
+drop 1
+push 1
+push 2
+cmpeq
+push 1
+push 1
+cmpeq
+or
+drop 1
+push 1
+push 1
+cmpeq
+push 1
+push 2
+cmpeq
+and
+push 1
+push 1
+cmpeq
+or
+dbg
+push 1
+push 1
+cmpeq
+push 1
+push 2
+cmpeq
+and
+push 1
+push 1
+cmpeq
+push 1
+push 2
+cmpeq
+and
+or
+dbg
+push 9999999
+dbg
+push 0
+not
+drop 1
+push 1
+not
+drop 1
+push 3
+not
+drop 1
+push 1
+push 1
+cmpeq
+not
+drop 1
+push 1
+not
+push 1
+cmpeq
+drop 1
+push 1
+push 1
+cmpeq
+not
+push 1
+push 1
+cmpeq
+and
+drop 1
+push 1
+push 1
+cmpeq
+push 1
+push 1
+cmpeq
+and
+not
+drop 1
+push 1
+push 2
+cmpeq
+not
+push 1
+push 1
+cmpeq
+or
+drop 1
+push 1
+push 1
+cmpeq
+not
+push 1
+push 2
+cmpeq
+and
+push 1
+push 1
+cmpeq
+or
+drop 1
+push 1
+push 1
+cmpeq
+push 1
+push 2
+cmpeq
+and
+push 1
+push 1
+cmpeq
+or
+not
+drop 1
+push 1
+push 1
+cmpeq
+not
+push 1
+push 2
+cmpeq
+push 1
+push 1
+cmpeq
+or
+and
+drop 1
+push 1
+push 1
+cmpeq
+push 1
+push 2
+cmpeq
+push 1
+push 1
+cmpeq
+or
+and
+not
+dbg
+push 0
+ret
+.start
+prep main
+call 0
+halt

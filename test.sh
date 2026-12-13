@@ -2,7 +2,7 @@
 # usage : ./test.sh                  tous les tests de du dossier commun
 #         ./test.sh nom1 nom2        seulement ceux-la
 #         R=tests/perso ./test.sh    un autre dossier
-R=${R:-../compil-tests-resources}
+R=${R:-tests/commun}
 if [ $# -eq 0 ]; then
     set -- $(ls $R/c-files | sed 's/\.c$//')
 fi

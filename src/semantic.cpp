@@ -81,6 +81,12 @@ void anasem(Node& n)
         return;
     }
 
+    if (n.type == ND_ASSIGN)
+    {
+        if (n.enfants[0].type != ND_IDENT)
+            throw std::runtime_error("On ne peut affecter qu'une variable");
+    }
+
     // autres noeuds : on descend
     for (int i = 0; i < (int)n.enfants.size(); i++)
         anasem(n.enfants[i]);
