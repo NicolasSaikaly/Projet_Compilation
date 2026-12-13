@@ -2,7 +2,7 @@
 # chaque programme de tests/erreurs doit etre refuse (code de sortie 1)
 nb=0
 ok=0
-for f in tests/erreurs/*.c; do
+for f in tests/erreurs/*.c tests/erreurs_commun/*.c; do
     nb=$((nb+1))
     ./compilateur $f > /dev/null 2>&1
     code=$?
