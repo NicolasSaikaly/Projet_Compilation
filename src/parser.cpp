@@ -171,11 +171,11 @@ static Node I(Lexer& lex) {
         // for ( init ; cond ; incr ) I
         // se reecrit :  init ; loop { if (cond) { I ; incr } else break ; }
         lex.accept(TOK_LEFTPAREN);
-        Node init = E(lex);
+        Node init = node_1(ND_DROP, E(lex));
         lex.accept(TOK_SEMICOLON);
         Node condition = E(lex);
         lex.accept(TOK_SEMICOLON);
-        Node incr = E(lex);
+        Node incr = node_1(ND_DROP, E(lex));
         lex.accept(TOK_RIGHTPAREN);
         Node corps = I(lex);
 
