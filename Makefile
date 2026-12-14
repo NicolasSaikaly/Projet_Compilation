@@ -13,7 +13,12 @@ build/%.o: src/%.cpp
 clean:
 	rm -rf build compilateur out.txt
 
-test: compilateur
+# La machine virtuelle est recompilee sur la machine locale si necessaire.
+.PHONY: clean test msm-build
+msm-build:
+	$(MAKE) -C msm
+
+test: compilateur msm-build
 	./test.sh
 	R=tests/perso ./test.sh
 	./test_erreurs.sh
