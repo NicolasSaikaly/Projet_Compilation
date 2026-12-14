@@ -35,23 +35,7 @@ static Node A(Lexer& lex) {
 }
 
 static Node S(Lexer& lex) {
-    Node cible = A(lex);
-
-    if (!lex.check(TOK_LEFTPAREN)) {
-        return cible;
-    }
-
-    Node appel = node_1(ND_CALL, cible);
-
-    if (!lex.check(TOK_RIGHTPAREN)) {
-        do {
-            ajouter_enfant(appel, E(lex));
-        } while (lex.check(TOK_COMMA));
-
-        lex.accept(TOK_RIGHTPAREN);
-    }
-
-    return appel;
+    return A(lex);
 }
 
 static Node P(Lexer& lex) {
@@ -125,11 +109,6 @@ static Node E(Lexer& lex) {
 
 static Node I(Lexer& lex) {
 
-    if (lex.check(TOK_RETURN)) {
-    Node e = E(lex);
-    lex.accept(TOK_SEMICOLON);
-    return node_1(ND_RET, e);
-    }
 
     if (lex.check(TOK_DEBUG)) {
         Node e = E(lex);
@@ -247,26 +226,6 @@ static Node I(Lexer& lex) {
     return node_1(ND_DROP, e);
 }
 
-<<<<<<< HEAD
-static Node F(Lexer& lex) {
-    lex.accept(TOK_INT);
-    lex.accept(TOK_IDENT);
-    Node fonction = node_i(ND_FUNC, lex.last.ident);
-    Node bloc = node(ND_BLOCK);
-
-    lex.accept(TOK_LEFTPAREN);
-    if (!lex.check(TOK_RIGHTPAREN)) {
-        do {
-            lex.accept(TOK_INT);
-            lex.accept(TOK_IDENT);
-            ajouter_enfant(bloc, node_i(ND_DECL, lex.last.ident));
-        } while (lex.check(TOK_COMMA));
-        lex.accept(TOK_RIGHTPAREN);
-    }
-
-    ajouter_enfant(bloc, I(lex));
-    ajouter_enfant(fonction, bloc);
-=======
 static Node F(Lexer& lex)
 {
     lex.accept(TOK_INT);
@@ -292,34 +251,13 @@ static Node F(Lexer& lex)
         throw std::runtime_error("{ attendu apres la fonction, ligne " + std::to_string(lex.courant.ligne));
     }
     ajouter_enfant(fonction, I(lex));
->>>>>>> 04d09b5633bfd2e21d4d0cda5987cc6c1f9f7f16
     return fonction;
 }
 
 Node anasynt(Lexer& lex) {
-<<<<<<< HEAD
-    Lexer apercu = lex;
-    bool commenceParUneFonction =
-        apercu.check(TOK_INT) &&
-        apercu.check(TOK_IDENT) &&
-        apercu.courant.type == TOK_LEFTPAREN;
-
-    if (!commenceParUneFonction) {
-        Node instruction = I(lex);
-        lex.accept(TOK_EOS);
-        return instruction;
-    }
-
-    Node programme = node(ND_PROGRAM);
-    while (lex.courant.type != TOK_EOS) {
-        ajouter_enfant(programme, F(lex));
-    }
-    return programme;
-=======
     Node prog = node(ND_PROG);
     while (lex.courant.type != TOK_EOS) {
         ajouter_enfant(prog, F(lex));
     }
     return prog;
->>>>>>> 04d09b5633bfd2e21d4d0cda5987cc6c1f9f7f16
 }
