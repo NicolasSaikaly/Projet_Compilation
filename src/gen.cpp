@@ -1,5 +1,6 @@
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <vector>
 #include "gen.hpp"
 
@@ -9,6 +10,17 @@ static int labelLoop = 0;
 
 // boucles en cours : un break saute a la fin de la derniere
 static std::vector<int> pileBoucles;
+
+// Les labels de controle et .start sont reserves par le generateur.
+// '@' ne peut pas apparaitre dans un identifiant du langage source,
+// mais est accepte dans un label MSM : aucun nom source ne peut le masquer.
+static std::string labelFonction(const std::string& nom)
+{
+    if (nom == "start" || nom.compare(0, 5, "ifend") == 0 ||
+        nom.compare(0, 8, "skipelse") == 0 || nom.compare(0, 4, "loop") == 0)
+        return "@" + nom;
+    return nom;
+}
 
 static void gennode(const Node& n)
 {
@@ -149,13 +161,13 @@ static void gennode(const Node& n)
                 gennode(n.enfants[i]);
             // point d'entree
             std::cout << ".start\n";
-            std::cout << "prep main\n";
+            std::cout << "prep " << labelFonction("main") << "\n";
             std::cout << "call 0\n";
             std::cout << "halt\n";
             break;
 
         case ND_FUNC:
-            std::cout << "." << n.ident << "\n";
+            std::cout << "." << labelFonction(n.ident) << "\n";
             std::cout << "resn " << n.valeur << "\n";
             for (int i = 0; i < (int)n.enfants.size(); i++)
                 gennode(n.enfants[i]);
@@ -165,7 +177,7 @@ static void gennode(const Node& n)
             break;
 
         case ND_CALL:
-            std::cout << "prep " << n.ident << "\n";
+            std::cout << "prep " << labelFonction(n.ident) << "\n";
             for (int i = 0; i < (int)n.enfants.size(); i++)
                 gennode(n.enfants[i]);
             std::cout << "call " << n.enfants.size() << "\n";
