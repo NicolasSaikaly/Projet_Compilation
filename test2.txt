@@ -1,8 +1,0 @@
-{
-  int a;
-  a = 1;
-  debug a;
-  int b;
-  b = a + 41;
-  debug b;
-}
