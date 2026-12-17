@@ -10,7 +10,7 @@ Ce compilateur écrit en C++ traduit un programme du langage C-- en instructions
 - `make`, un compilateur C++ (`g++`) et un compilateur C (`cc`).
 - Les commandes standard `awk`, `diff`, `grep` et `mktemp`.
 
-La MSM est fournie sous forme de code source dans `msm/` (avec sa licence et sa documentation). Aucun binaire précompilé n'est nécessaire.
+La MSM est fournie sous forme de code source dans `msm/` (avec sa documentation). Aucun binaire précompilé n'est nécessaire.
 
 ## Compilation et utilisation
 
